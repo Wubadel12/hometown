@@ -1,5 +1,3 @@
-/* Color, type, and page defaults */
-
 :root {
   color-scheme: light;
   --color-cream: #F7F7F2;
@@ -44,12 +42,12 @@ body {
   line-height: 1.65;
 }
 
-img,
-svg {
+img {
   display: block;
   max-width: 100%;
+  background-color: var(--color-image);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
-img { background-color: var(--color-image); }
 a {
   color: inherit;
   text-decoration: none;
@@ -103,8 +101,6 @@ button:focus-visible,
   transform: translateY(0);
 }
 
-/* Header and navigation */
-
 .site-header {
   position: sticky;
   z-index: 20;
@@ -129,13 +125,6 @@ button:focus-visible,
   align-items: center;
   gap: 0.65rem;
 }
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  color: var(--color-olive);
-}
-
 .brand-copy {
   display: grid;
   line-height: 1.2;
@@ -174,8 +163,6 @@ button:focus-visible,
 .menu-button {
   display: none;
 }
-
-/* Buttons and links */
 
 .button {
   display: inline-flex;
@@ -225,12 +212,10 @@ button:focus-visible,
   text-underline-offset: 3px;
 }
 
-/* Hero and quick facts */
-
 .hero {
   position: relative;
   display: flex;
-  min-height: 650px;
+  min-height: clamp(680px, 92vh, 960px);
   align-items: center;
   overflow: hidden;
   background: var(--color-hero-fallback);
@@ -341,8 +326,6 @@ button:focus-visible,
   font-size: 0.8rem;
 }
 
-/* Shared section spacing and headings */
-
 .section {
   padding-block: 4rem;
 }
@@ -400,8 +383,6 @@ button:focus-visible,
   color: var(--color-olive);
 }
 
-/* Images and about section */
-
 .image-frame {
   position: relative;
   overflow: hidden;
@@ -413,6 +394,14 @@ button:focus-visible,
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.image-frame:hover img,
+.story-card:hover img,
+.place-card:hover img,
+.industry-card:hover img,
+.hotel-card:hover img {
+  transform: scale(1.04);
+  filter: brightness(1.03);
 }
 .image-frame--people img,
 .image-frame img.image--portrait {
@@ -481,8 +470,6 @@ button:focus-visible,
   height: 1px;
   background: var(--color-olive);
 }
-
-/* History */
 
 .history-heading {
   max-width: 760px;
@@ -574,8 +561,6 @@ button:focus-visible,
   color: var(--color-white);
 }
 
-/* Culture and places cards */
-
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -649,8 +634,6 @@ button:focus-visible,
   font-size: 0.82rem;
 }
 
-/* Geography */
-
 .section--geography {
   background: var(--color-sage);
 }
@@ -714,8 +697,6 @@ button:focus-visible,
   font-size: 0.72rem;
 }
 
-/* Industry and growth */
-
 .section--industry {
   padding-block: clamp(2.5rem, 5vw, 4rem);
 }
@@ -752,10 +733,6 @@ button:focus-visible,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 220ms ease;
-}
-.industry-card:hover .industry-image img {
-  transform: scale(1.03);
 }
 .industry-card-copy {
   padding: 1.5rem;
@@ -809,8 +786,6 @@ button:focus-visible,
   line-height: 1.4;
 }
 
-/* Hotels */
-
 .hotel-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -839,10 +814,6 @@ button:focus-visible,
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 220ms ease;
-}
-.hotel-card:hover .hotel-image img {
-  transform: scale(1.03);
 }
 .hotel-card-copy {
   display: flex;
@@ -878,8 +849,6 @@ button:focus-visible,
   }
 }
 
-/* Gallery and map */
-
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -887,10 +856,13 @@ button:focus-visible,
 }
 .gallery-item {
   margin: 0;
-  overflow: visible;
+  overflow: hidden;
   aspect-ratio: auto;
-  border-radius: 0;
+  border-radius: var(--radius-small);
   background: var(--color-image);
+}
+.gallery-item[id] {
+  scroll-margin-top: 5rem;
 }
 
 .gallery-item img {
@@ -932,8 +904,6 @@ button:focus-visible,
   margin: 0.85rem 0 0;
   text-align: right;
 }
-
-/* Footer */
 
 .site-footer {
   padding-top: 1rem;
@@ -1015,8 +985,6 @@ button:focus-visible,
     flex-direction: column;
   }
 }
-
-/* Tablet and compact navigation */
 
 @media (max-width: 1024px) {
   .header-inner {
@@ -1132,8 +1100,6 @@ button:focus-visible,
     justify-self: start;
   }
 }
-
-/* Mobile layout */
 
 @media (max-width: 600px) {
   html {
@@ -1278,18 +1244,24 @@ button:focus-visible,
   .container,
   .header-inner { width: calc(100% - 1.25rem); }
   .hero h1 { font-size: 2.65rem; }
-  .brand-mark { width: 36px; height: 36px; }
 }
-
-/* Respect reduced-motion preferences */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  img {
+    transition: none;
+  }
+  .image-frame:hover img,
+  .story-card:hover img,
+  .place-card:hover img,
+  .industry-card:hover img,
+  .hotel-card:hover img {
+    transform: none;
+    filter: none;
+  }
 }
-
-/* Merged contact section */
 
 .section--contact {
   padding-top: 1rem;
@@ -1421,6 +1393,7 @@ button:focus-visible,
   .section--contact { padding-top: 0; }
   .contact-panel { gap: 1.5rem; }
   .form-submit-row { align-items: flex-start; flex-direction: column; }
+  .gallery-item[id] { scroll-margin-top: 4.5rem; }
 }
 
 #culture .story-card:nth-of-type(4) img {
