@@ -714,6 +714,101 @@ button:focus-visible,
   font-size: 0.72rem;
 }
 
+/* Industry and growth */
+
+.section--industry {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.industry-panel {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 28px;
+  background: var(--color-sage);
+}
+.industry-heading {
+  max-width: 800px;
+  margin-bottom: 2rem;
+}
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-card);
+}
+.industry-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-history);
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+.industry-image {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  background: #DCE2D3;
+}
+.industry-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+.industry-card:hover .industry-image img {
+  transform: scale(1.03);
+}
+.industry-card-copy {
+  padding: 1.5rem;
+}
+.industry-card-copy > div {
+  margin-bottom: 0.85rem;
+}
+.industry-card .card-tag { margin-bottom: 0.25rem; }
+.industry-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.industry-card-copy > p {
+  margin: 0;
+  color: var(--color-copy);
+  font-size: 1rem;
+}
+.industry-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+.industry-stat {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  padding-inline: 0.75rem;
+  border-right: 1px solid var(--color-border);
+  text-align: center;
+}
+.industry-stat:first-child { padding-left: 0; }
+.industry-stat:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+.industry-stat dt {
+  color: var(--color-olive);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.industry-stat dd {
+  margin: 0;
+  color: var(--color-copy);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 /* Gallery and map */
 
 .gallery-grid {
@@ -854,7 +949,7 @@ button:focus-visible,
 
 /* Tablet and compact navigation */
 
-@media (max-width: 1000px) {
+@media (max-width: 1024px) {
   .header-inner {
     position: relative;
     width: calc(100% - 2rem);
@@ -917,7 +1012,9 @@ button:focus-visible,
   .nav-link {
     padding-block: 0.65rem;
   }
+}
 
+@media (max-width: 1000px) {
   .quick-facts {
     grid-template-columns: 1fr;
   }
@@ -1045,6 +1142,22 @@ button:focus-visible,
   .geography-stats {
     gap: 0.5rem 0.8rem;
   }
+  .industry-grid {
+    grid-template-columns: 1fr;
+  }
+  .industry-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .industry-stat {
+    padding: 0.75rem 0.5rem;
+  }
+  .industry-stat:first-child { padding-left: 0.5rem; }
+  .industry-stat:nth-child(2n) { border-right: 0; }
+  .industry-stat:nth-child(-n + 2) {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .industry-stat:last-child { padding-right: 0.5rem; }
   .gallery-grid {
     gap: 1rem;
   }
