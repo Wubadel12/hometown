@@ -31,16 +31,12 @@
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
-*[id] {
-  scroll-margin-top: 5rem;
 }
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg-main);
   color: var(--text-main);
   font-family: var(--font-body);
@@ -117,10 +113,13 @@ button:focus-visible,
 
 .site-header {
   position: sticky;
-  z-index: 20;
   top: 0;
-  background: var(--bg-main);
+  z-index: 1000;
+  width: 100%;
+  background: rgba(249, 246, 240, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(28, 27, 24, 0.06);
 }
 .header-inner {
   display: flex;
@@ -232,6 +231,7 @@ button:focus-visible,
   display: flex;
   min-height: auto;
   align-items: center;
+  width: 100%;
   overflow: hidden;
   background: var(--primary);
   color: var(--text-on-dark);
@@ -277,7 +277,7 @@ button:focus-visible,
   background: var(--gold);
 }
 .hero h1 {
-  max-width: 760px;
+  max-width: 1000px;
   margin: 0;
   font-size: clamp(3.2rem, 7vw, 5.5rem);
   font-weight: 500;
@@ -287,6 +287,9 @@ button:focus-visible,
 
 .highlight {
   color: var(--text-on-dark);
+}
+.hero-mobile-break {
+  display: none;
 }
 .hero-intro {
   max-width: 530px;
@@ -1135,19 +1138,11 @@ button:focus-visible,
 }
 
 @media (max-width: 600px) {
-  html {
-    scroll-padding-top: 4.5rem;
-  }
-  *[id] { scroll-margin-top: 4.5rem; }
+  .hero-mobile-break { display: block; }
   .container {
     width: calc(100% - 1.5rem);
   }
-
-  .hero-content {
-    padding-block: 4rem 6rem;
-  }
-
-  .hero h1 { font-size: clamp(2.75rem, 10vw, 3rem); }
+  .hero h1 { font-size: clamp(2.2rem, 8.3vw, 3.1rem); }
   .hero-intro {
     max-width: 360px;
     font-size: 1rem;
@@ -1271,7 +1266,7 @@ button:focus-visible,
 
 @media (max-width: 375px) {
   .container { width: calc(100% - 1.25rem); }
-  .hero h1 { font-size: 2.65rem; }
+  .hero h1 { font-size: 2.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1429,7 +1424,6 @@ button:focus-visible,
   .section--contact { padding-top: 0; }
   .contact-panel { gap: 1.5rem; }
   .form-submit-row { align-items: flex-start; flex-direction: column; }
-  .gallery-item[id] { scroll-margin-top: 4.5rem; }
 }
 
 #culture .story-card:nth-of-type(4) img {
@@ -1456,12 +1450,23 @@ button:focus-visible,
 }
 
 @media (max-width: 991px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 540px;
+    min-height: 76svh;
+    margin-inline: 0;
+  }
   .hero-content,
   .facts-wrap {
     width: 100%;
     max-width: none;
     margin-inline: 0;
     padding-inline: 1.25rem;
+  }
+  .hero-content {
+    padding-block: 4rem 3.5rem;
   }
   .facts-wrap {
     margin-top: 0;
@@ -1482,4 +1487,8 @@ button:focus-visible,
   .facts-cta {
     justify-self: start;
   }
+}
+
+section[id] {
+  scroll-margin-top: 84px;
 }
